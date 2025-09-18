@@ -1,0 +1,489 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Library Management System</title>
+    <link rel="stylesheet" href="styles.css">
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+    <link href="https://fonts.googleapis.com/css2?family=Inter:wght@300;400;500;600;700&display=swap" rel="stylesheet">
+</head>
+<body>
+    <!-- Loading Screen -->
+    <div id="loadingScreen" class="loading-screen">
+        <div class="loading-animation">
+            <div class="book-icon">📚</div>
+            <div class="loading-text">Library Management System</div>
+            <div class="loading-bar">
+                <div class="loading-progress"></div>
+            </div>
+        </div>
+    </div>
+
+    <div class="container" id="mainContainer" style="opacity: 0;">
+        <div class="header">
+            <h1 class="animate-slide-down">📚 Library Management System</h1>
+            <p class="animate-fade-in-delay">Manage your library's books, members, and transactions efficiently</p>
+        </div>
+
+        <nav class="nav-tabs animate-slide-up">
+            <button class="nav-tab active" data-section="dashboard">
+                <span class="tab-icon">📊</span>
+                <span class="tab-text">Dashboard</span>
+            </button>
+            <button class="nav-tab" data-section="books">
+                <span class="tab-icon">📖</span>
+                <span class="tab-text">Books</span>
+            </button>
+            <button class="nav-tab" data-section="members">
+                <span class="tab-icon">👥</span>
+                <span class="tab-text">Members</span>
+            </button>
+            <button class="nav-tab" data-section="transactions">
+                <span class="tab-icon">🔄</span>
+                <span class="tab-text">Transactions</span>
+            </button>
+            <button class="nav-tab" data-section="reports">
+                <span class="tab-icon">📈</span>
+                <span class="tab-text">Reports</span>
+            </button>
+        </nav>
+
+        <!-- Dashboard Section -->
+        <section id="dashboard" class="section active animate-fade-in">
+            <div class="section-header">
+                <h2>Dashboard Overview</h2>
+                <div class="refresh-btn" onclick="updateDashboard()">
+                    <span class="refresh-icon">🔄</span>
+                </div>
+            </div>
+            
+            <div class="stats-grid">
+                <div class="stat-card animate-float-up" style="--delay: 0.1s">
+                    <div class="stat-icon">📚</div>
+                    <div class="stat-number" id="totalBooks">0</div>
+                    <div class="stat-label">Total Books</div>
+                    <div class="stat-trend">+12% this month</div>
+                </div>
+                <div class="stat-card animate-float-up" style="--delay: 0.2s">
+                    <div class="stat-icon">👤</div>
+                    <div class="stat-number" id="totalMembers">0</div>
+                    <div class="stat-label">Active Members</div>
+                    <div class="stat-trend">+8% this month</div>
+                </div>
+                <div class="stat-card animate-float-up" style="--delay: 0.3s">
+                    <div class="stat-icon">📤</div>
+                    <div class="stat-number" id="booksIssued">0</div>
+                    <div class="stat-label">Books Issued</div>
+                    <div class="stat-trend">Active now</div>
+                </div>
+                <div class="stat-card animate-float-up" style="--delay: 0.4s">
+                    <div class="stat-icon">⚠️</div>
+                    <div class="stat-number" id="overdueBooks">0</div>
+                    <div class="stat-label">Overdue Books</div>
+                    <div class="stat-trend">Needs attention</div>
+                </div>
+            </div>
+            
+            <div class="dashboard-content">
+                <div class="recent-activity">
+                    <h3>Recent Transactions</h3>
+                    <div class="table-container">
+                        <table>
+                            <thead>
+                                <tr>
+                                    <th>Date</th>
+                                    <th>Member</th>
+                                    <th>Book</th>
+                                    <th>Action</th>
+                                    <th>Status</th>
+                                </tr>
+                            </thead>
+                            <tbody id="recentTransactions">
+                                <tr>
+                                    <td colspan="5" class="no-data">No recent transactions</td>
+                                </tr>
+                            </tbody>
+                        </table>
+                    </div>
+                </div>
+            </div>
+        </section>
+
+        <!-- Books Section -->
+        <section id="books" class="section">
+            <div class="section-header">
+                <h2>Book Management</h2>
+                <button class="btn btn-primary" id="addBookBtn">
+                    <span class="btn-icon">➕</span>
+                    Add New Book
+                </button>
+            </div>
+            
+            <div class="search-controls">
+                <div class="search-box">
+                    <input type="text" id="bookSearch" placeholder="Search books by title, author, or ISBN..." class="search-input">
+                    <span class="search-icon">🔍</span>
+                </div>
+                <div class="filter-controls">
+                    <select id="genreFilter" class="filter-select">
+                        <option value="">All Genres</option>
+                        <option value="Fiction">Fiction</option>
+                        <option value="Non-Fiction">Non-Fiction</option>
+                        <option value="Science">Science</option>
+                        <option value="History">History</option>
+                        <option value="Biography">Biography</option>
+                        <option value="Mystery">Mystery</option>
+                        <option value="Romance">Romance</option>
+                        <option value="Fantasy">Fantasy</option>
+                        <option value="Thriller">Thriller</option>
+                    </select>
+                </div>
+            </div>
+            
+            <div class="table-container">
+                <table>
+                    <thead>
+                        <tr>
+                            <th>ISBN</th>
+                            <th>Title</th>
+                            <th>Author</th>
+                            <th>Genre</th>
+                            <th>Status</th>
+                            <th>Actions</th>
+                        </tr>
+                    </thead>
+                    <tbody id="booksTable">
+                        <tr>
+                            <td colspan="6" class="no-data">No books added yet</td>
+                        </tr>
+                    </tbody>
+                </table>
+            </div>
+        </section>
+
+        <!-- Members Section -->
+        <section id="members" class="section">
+            <div class="section-header">
+                <h2>Member Management</h2>
+                <button class="btn btn-primary" id="addMemberBtn">
+                    <span class="btn-icon">➕</span>
+                    Add New Member
+                </button>
+            </div>
+            
+            <div class="search-controls">
+                <div class="search-box">
+                    <input type="text" id="memberSearch" placeholder="Search members by name, email, or ID..." class="search-input">
+                    <span class="search-icon">🔍</span>
+                </div>
+            </div>
+            
+            <div class="table-container">
+                <table>
+                    <thead>
+                        <tr>
+                            <th>Member ID</th>
+                            <th>Name</th>
+                            <th>Email</th>
+                            <th>Phone</th>
+                            <th>Books Issued</th>
+                            <th>Actions</th>
+                        </tr>
+                    </thead>
+                    <tbody id="membersTable">
+                        <tr>
+                            <td colspan="6" class="no-data">No members added yet</td>
+                        </tr>
+                    </tbody>
+                </table>
+            </div>
+        </section>
+
+        <!-- Transactions Section -->
+        <section id="transactions" class="section">
+            <div class="section-header">
+                <h2>Transaction Management</h2>
+                <div class="transaction-actions">
+                    <button class="btn btn-primary" id="issueBookBtn">
+                        <span class="btn-icon">📤</span>
+                        Issue Book
+                    </button>
+                    <button class="btn btn-success" id="returnBookBtn">
+                        <span class="btn-icon">📥</span>
+                        Return Book
+                    </button>
+                </div>
+            </div>
+            
+            <div class="table-container">
+                <table>
+                    <thead>
+                        <tr>
+                            <th>Transaction ID</th>
+                            <th>Member</th>
+                            <th>Book</th>
+                            <th>Issue Date</th>
+                            <th>Due Date</th>
+                            <th>Return Date</th>
+                            <th>Status</th>
+                            <th>Fine</th>
+                        </tr>
+                    </thead>
+                    <tbody id="transactionsTable">
+                        <tr>
+                            <td colspan="8" class="no-data">No transactions yet</td>
+                        </tr>
+                    </tbody>
+                </table>
+            </div>
+        </section>
+
+        <!-- Reports Section -->
+        <section id="reports" class="section">
+            <div class="section-header">
+                <h2>Reports & Analytics</h2>
+            </div>
+            
+            <div class="stats-grid">
+                <div class="stat-card">
+                    <div class="stat-icon">📊</div>
+                    <div class="stat-number" id="utilizationRate">0%</div>
+                    <div class="stat-label">Books Utilization Rate</div>
+                </div>
+                <div class="stat-card">
+                    <div class="stat-icon">📚</div>
+                    <div class="stat-number" id="avgBooksPerMember">0</div>
+                    <div class="stat-label">Avg Books per Member</div>
+                </div>
+                <div class="stat-card">
+                    <div class="stat-icon">✅</div>
+                    <div class="stat-number" id="onTimeReturnRate">100%</div>
+                    <div class="stat-label">On-time Return Rate</div>
+                </div>
+                <div class="stat-card">
+                    <div class="stat-icon">💰</div>
+                    <div class="stat-number" id="finesCollected">₹0</div>
+                    <div class="stat-label">Fines Collected</div>
+                </div>
+            </div>
+
+            <div class="reports-content">
+                <h3>Popular Books</h3>
+                <div class="table-container">
+                    <table>
+                        <thead>
+                            <tr>
+                                <th>Rank</th>
+                                <th>Book Title</th>
+                                <th>Author</th>
+                                <th>Times Borrowed</th>
+                            </tr>
+                        </thead>
+                        <tbody id="popularBooksTable">
+                            <tr>
+                                <td colspan="4" class="no-data">No borrowing data available</td>
+                            </tr>
+                        </tbody>
+                    </table>
+                </div>
+            </div>
+        </section>
+    </div>
+
+    <!-- Modals -->
+    <div id="addBookModal" class="modal">
+        <div class="modal-backdrop"></div>
+        <div class="modal-content">
+            <div class="modal-header">
+                <h2 id="bookModalTitle">Add New Book</h2>
+                <span class="close" data-modal="addBookModal">&times;</span>
+            </div>
+            <div class="modal-body">
+                <div id="bookAlert"></div>
+                <form id="addBookForm">
+                    <div class="form-row">
+                        <div class="form-group">
+                            <label for="bookIsbn">ISBN</label>
+                            <input type="text" id="bookIsbn" required>
+                        </div>
+                        <div class="form-group">
+                            <label for="bookTitle">Title</label>
+                            <input type="text" id="bookTitle" required>
+                        </div>
+                    </div>
+                    <div class="form-row">
+                        <div class="form-group">
+                            <label for="bookAuthor">Author</label>
+                            <input type="text" id="bookAuthor" required>
+                        </div>
+                        <div class="form-group">
+                            <label for="bookGenre">Genre</label>
+                            <select id="bookGenre" required>
+                                <option value="">Select Genre</option>
+                                <option value="Fiction">Fiction</option>
+                                <option value="Non-Fiction">Non-Fiction</option>
+                                <option value="Science">Science</option>
+                                <option value="History">History</option>
+                                <option value="Biography">Biography</option>
+                                <option value="Mystery">Mystery</option>
+                                <option value="Romance">Romance</option>
+                                <option value="Fantasy">Fantasy</option>
+                                <option value="Thriller">Thriller</option>
+                            </select>
+                        </div>
+                    </div>
+                    <div class="form-row">
+                        <div class="form-group">
+                            <label for="bookPublisher">Publisher</label>
+                            <input type="text" id="bookPublisher">
+                        </div>
+                        <div class="form-group">
+                            <label for="bookYear">Publication Year</label>
+                            <input type="number" id="bookYear" min="1800" max="2024">
+                        </div>
+                    </div>
+                    <div class="form-group">
+                        <label for="bookDescription">Description</label>
+                        <textarea id="bookDescription" rows="3"></textarea>
+                    </div>
+                </form>
+            </div>
+            <div class="modal-footer">
+                <button type="submit" form="addBookForm" class="btn btn-primary" id="bookSubmitBtn">Add Book</button>
+                <button type="button" class="btn btn-secondary" data-modal="addBookModal">Cancel</button>
+            </div>
+        </div>
+    </div>
+
+    <div id="addMemberModal" class="modal">
+        <div class="modal-backdrop"></div>
+        <div class="modal-content">
+            <div class="modal-header">
+                <h2 id="memberModalTitle">Add New Member</h2>
+                <span class="close" data-modal="addMemberModal">&times;</span>
+            </div>
+            <div class="modal-body">
+                <div id="memberAlert"></div>
+                <form id="addMemberForm">
+                    <div class="form-row">
+                        <div class="form-group">
+                            <label for="memberName">Full Name</label>
+                            <input type="text" id="memberName" required>
+                        </div>
+                        <div class="form-group">
+                            <label for="memberEmail">Email</label>
+                            <input type="email" id="memberEmail" required>
+                        </div>
+                    </div>
+                    <div class="form-row">
+                        <div class="form-group">
+                            <label for="memberPhone">Phone Number</label>
+                            <input type="tel" id="memberPhone" required>
+                        </div>
+                        <div class="form-group">
+                            <label for="memberType">Membership Type</label>
+                            <select id="memberType" required>
+                                <option value="">Select Type</option>
+                                <option value="Student">Student</option>
+                                <option value="Faculty">Faculty</option>
+                                <option value="Public">Public</option>
+                                <option value="Senior">Senior Citizen</option>
+                            </select>
+                        </div>
+                    </div>
+                    <div class="form-group">
+                        <label for="memberAddress">Address</label>
+                        <textarea id="memberAddress" rows="3"></textarea>
+                    </div>
+                </form>
+            </div>
+            <div class="modal-footer">
+                <button type="submit" form="addMemberForm" class="btn btn-primary" id="memberSubmitBtn">Add Member</button>
+                <button type="button" class="btn btn-secondary" data-modal="addMemberModal">Cancel</button>
+            </div>
+        </div>
+    </div>
+
+    <div id="issueBookModal" class="modal">
+        <div class="modal-backdrop"></div>
+        <div class="modal-content">
+            <div class="modal-header">
+                <h2>Issue Book</h2>
+                <span class="close" data-modal="issueBookModal">&times;</span>
+            </div>
+            <div class="modal-body">
+                <div id="issueAlert"></div>
+                <form id="issueBookForm">
+                    <div class="form-group">
+                        <label for="issueMember">Select Member</label>
+                        <select id="issueMember" required>
+                            <option value="">Select Member</option>
+                        </select>
+                    </div>
+                    <div class="form-group">
+                        <label for="issueBook">Select Book</label>
+                        <select id="issueBook" required>
+                            <option value="">Select Book</option>
+                        </select>
+                    </div>
+                    <div class="form-row">
+                        <div class="form-group">
+                            <label for="issueDate">Issue Date</label>
+                            <input type="date" id="issueDate" required>
+                        </div>
+                        <div class="form-group">
+                            <label for="dueDate">Due Date</label>
+                            <input type="date" id="dueDate" required>
+                        </div>
+                    </div>
+                </form>
+            </div>
+            <div class="modal-footer">
+                <button type="submit" form="issueBookForm" class="btn btn-primary">Issue Book</button>
+                <button type="button" class="btn btn-secondary" data-modal="issueBookModal">Cancel</button>
+            </div>
+        </div>
+    </div>
+
+    <div id="returnBookModal" class="modal">
+        <div class="modal-backdrop"></div>
+        <div class="modal-content">
+            <div class="modal-header">
+                <h2>Return Book</h2>
+                <span class="close" data-modal="returnBookModal">&times;</span>
+            </div>
+            <div class="modal-body">
+                <div id="returnAlert"></div>
+                <form id="returnBookForm">
+                    <div class="form-group">
+                        <label for="returnTransaction">Select Transaction</label>
+                        <select id="returnTransaction" required>
+                            <option value="">Select Active Transaction</option>
+                        </select>
+                    </div>
+                    <div class="form-group">
+                        <label for="returnDate">Return Date</label>
+                        <input type="date" id="returnDate" required>
+                    </div>
+                    <div class="form-group">
+                        <label for="fine">Fine Amount (if any)</label>
+                        <input type="number" id="fine" min="0" step="0.01" placeholder="0.00">
+                    </div>
+                    <div class="form-group">
+                        <label for="notes">Notes</label>
+                        <textarea id="notes" rows="3" placeholder="Any damage or notes about the book condition..."></textarea>
+                    </div>
+                </form>
+            </div>
+            <div class="modal-footer">
+                <button type="submit" form="returnBookForm" class="btn btn-success">Return Book</button>
+                <button type="button" class="btn btn-secondary" data-modal="returnBookModal">Cancel</button>
+            </div>
+        </div>
+    </div>
+
+    <script src="app.js"></script>
+</body>
+</html>
